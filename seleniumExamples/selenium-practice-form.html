@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selenium Practice Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <h1>Selenium Practice Form</h1>
+    
+    <form id="practiceForm">
+        <!-- Text Field -->
+        <div class="form-group">
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username">
+        </div>
+
+        <!-- Checkboxes -->
+        <div class="form-group">
+            <label>Choose options:</label>
+            <input type="checkbox" id="optionA" name="option" value="A">
+            <label for="optionA" style="display: inline; font-weight: normal;">Option A</label><br>
+            <input type="checkbox" id="optionB" name="option" value="B">
+            <label for="optionB" style="display: inline; font-weight: normal;">Option B</label>
+        </div>
+
+        <!-- Radio Buttons -->
+        <div class="form-group">
+            <label>Select one:</label>
+            <input type="radio" id="choice1" name="choice" value="1">
+            <label for="choice1" style="display: inline; font-weight: normal;">Choice 1</label><br>
+            <input type="radio" id="choice2" name="choice" value="2">
+            <label for="choice2" style="display: inline; font-weight: normal;">Choice 2</label><br>
+            <input type="radio" id="choice3" name="choice" value="3">
+            <label for="choice3" style="display: inline; font-weight: normal;">Choice 3</label>
+        </div>
+
+        <!-- Dropdown -->
+        <div class="form-group">
+            <label for="country">Select Country:</label>
+            <select id="country" name="country">
+                <option value="">-- Select --</option>
+                <option value="usa">USA</option>
+                <option value="uk">UK</option>
+                <option value="germany">Germany</option>
+                <option value="france">France</option>
+            </select>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="button" id="submitBtn">Submit</button>
+    </form>
+
+    <script>
+        document.getElementById('submitBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            const confirmed = confirm('Do you want to continue?');
+            if (confirmed) {
+                alert('Form submitted successfully!');
+            } else {
+                alert('Form submission cancelled.');
+            }
+        });
+    </script>
+</body>
+</html>
